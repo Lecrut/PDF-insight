@@ -62,8 +62,8 @@ bunx wrangler secret put GEMINI_API_KEY
 bun run deploy
 ```
 
-Adres Workera (`https://pdf-insight-api-proxy.<konto>.workers.dev`) ustaw jako
-`VITE_API_URL` (GitHub → Settings → Secrets and variables → Actions → Variables).
+Adres Workera (`https://pdf-insight-api-proxy.<konto>.workers.dev`) wpisz jako `VITE_API_URL`
+w pliku `.env.production` w katalogu głównym repo (plik jest commitowany – to nie sekret).
 
 ## Zmienne
 

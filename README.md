@@ -4,11 +4,10 @@ Aplikacja webowa (SPA), która wczytuje plik PDF, generuje jego **krótkie podsu
 i zwraca **ustrukturyzowane dane JSON** zgodne ze ścisłym schematem (typ dokumentu, data, kwoty,
 daty, firmy, osoby, słowa kluczowe).
 
-- **Demo:** _<!-- TODO: https://<user>.github.io/<repo>/ -->_
+- **Demo:** https://lecrut.github.io/PDF-insight/
 - **Storybook:** `bun run storybook`
 
-<!-- TODO: screenshot, np. docs/screenshot.png -->
-<!-- ![Zrzut ekranu PDF Insight](docs/screenshot.png) -->
+![Zrzut ekranu PDF Insight](docs/screenshot.png)
 
 ## Funkcje
 
@@ -79,6 +78,7 @@ src/
   theme/          motyw MUI (paleta WCAG, typografia)
 tests/            testy Vitest (odzwierciedlają src/ i api-proxy/src/) + fixtures/ + support/
 stories/          stories Storybooka
+docs/             zrzut ekranu i prompt startowy projektu
 api-proxy/        Cloudflare Worker (workspace bun) – patrz api-proxy/README.md
 .github/workflows CI/CD: lint → typecheck → test → build → deploy (GitHub Pages)
 ```
@@ -163,5 +163,6 @@ bun run dev                                          # http://localhost:5173
 
 ## Praca z AI
 
-Projekt powstał iteracyjnie (9 fal) z asystentem AI – zasady pracy agenta: [AGENTS.md](AGENTS.md),
+Projekt powstał iteracyjnie (9 fal) z asystentem AI – prompt startowy z planem fal:
+[docs/prompt-poczatkowy.md](docs/prompt-poczatkowy.md), zasady pracy agenta: [AGENTS.md](AGENTS.md),
 dziennik: [AI_LOG.md](AI_LOG.md).

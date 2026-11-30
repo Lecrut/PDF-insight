@@ -29,7 +29,7 @@ Uzupełniaj po każdej fali / istotnej sesji.
 ### [2026-11-30] Fala 0 – zasady agenta i fundamenty Vite
 
 - **Cel:** przygotować pusty projekt React + Vite + TS pod GitHub Pages i pracę z agentem AI.
-- **Prompt (skrót):** `prompt-poczatkowy.md` – plan 9 fal; start od Fali 0 z planem zmian przed kodem.
+- **Prompt (skrót):** [`docs/prompt-poczatkowy.md`](docs/prompt-poczatkowy.md) – plan 9 fal; start od Fali 0 z planem zmian przed kodem.
 - **Co wygenerowało AI:** `AGENTS.md` (zasady Karpathy'ego + standardy z briefu), `base` w
   `vite.config.ts` wyliczany z `VITE_BASE_PATH` / `GITHUB_REPOSITORY`, konfiguracja Vitest,
   jawne `strict: true`, ESLint z `no-console` i `no-explicit-any` + `eslint-config-prettier`,
@@ -182,6 +182,21 @@ Uzupełniaj po każdej fali / istotnej sesji.
 - **Wnioski:** przy `vite build` plik `.env.production` ma pierwszeństwo przed `.env.local`;
   zmienne procesu (np. z CI) mają pierwszeństwo przed plikami.
 - **Commit:** `ci: build GitHub Pages with API proxy URL from committed .env.production`
+
+### [2026-11-30] Dokumentacja – screenshot, folder `docs/`, porządek w `public/`
+
+- **Cel:** domknąć TODO w README i uporządkować pliki w katalogu głównym.
+- **Prompt (skrót):** „co zostało w TODO?”, „dodałem screenshot do docs, podmień w readme”,
+  „przenieś prompt początkowy do docs”.
+- **Co wygenerowało AI:** link do demo i zrzut ekranu w README, `prompt-poczatkowy.md` →
+  `docs/`, linki w README i AI_LOG, usunięcie nieużywanego `public/icons.svg` (pozostałość
+  szablonu Vite), poprawka nieaktualnej instrukcji w `api-proxy/README.md`.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** sam zrobiłem i dodałem zrzut ekranu.
+- **Weryfikacja:** Prettier, build (w `dist/` tylko `favicon.svg` z `public/`); zrzut sprawdzony
+  pod kątem danych wrażliwych przed publikacją.
+- **Wnioski:** `public/` to zasoby publikowane razem ze stroną – dokumentacja repo (zrzuty,
+  prompty) należy do `docs/`.
+- **Commit:** `docs: add screenshot, move initial prompt to docs, remove unused template icon`
 
 ## Zasady korzystania z AI w projekcie
 
