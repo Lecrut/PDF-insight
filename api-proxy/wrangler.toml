@@ -1,0 +1,12 @@
+name = "pdf-insight-api-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Comma-separated list of origins allowed to call the proxy (no trailing slash, no path).
+# Example: "https://<user>.github.io,http://localhost:5173"
+ALLOWED_ORIGIN = "http://localhost:5173"
+# Optional model override (default: gemini-3.5-flash-lite)
+# MODEL = "gemini-3.5-flash-lite"
+
+# Secret (never commit!): set with `bunx wrangler secret put GEMINI_API_KEY`
