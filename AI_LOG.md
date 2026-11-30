@@ -154,6 +154,35 @@ Uzupełniaj po każdej fali / istotnej sesji.
   i zawężone do procesów, które sam uruchomił.
 - **Commit:** `refactor: separate props types and view helpers from components, use api-proxy/.env for Gemini key`
 
+### [2026-11-30] Wdrożenie – brak `VITE_API_URL` w buildzie GitHub Pages
+
+- **Cel:** naprawić błąd „Brak konfiguracji adresu API (VITE_API_URL)” na wdrożonej stronie.
+- **Prompt (skrót):** wklejony komunikat błędu z aplikacji.
+- **Co wygenerowało AI:** diagnoza na podstawie pobranego bundla z GitHub Pages (brak adresu
+  `workers.dev`, lokalny build poprawny) → problem w konfiguracji repo, nie w kodzie; krok
+  „Require VITE_API_URL” w workflow, który przerywa build z instrukcją, zamiast wdrażać
+  niedziałającą aplikację; `ALLOWED_ORIGIN` w `wrangler.toml` ustawiony na `https://lecrut.github.io`.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** —
+- **Weryfikacja:** parsowanie YAML workflow, Prettier.
+- **Wnioski:** zmienne `VITE_*` są wklejane w czasie buildu – po ich dodaniu trzeba ponownie
+  uruchomić workflow; zmienna musi być na poziomie repozytorium, nie środowiska.
+- **Commit:** `ci: fail build when VITE_API_URL is missing`
+
+### [2026-11-30] Adres proxy w `.env.production` zamiast zmiennej GitHuba
+
+- **Cel:** uprościć konfigurację wdrożenia – adres Workera nie jest sekretem.
+- **Prompt (skrót):** „adres to nie powód, żeby go kryć – można go normalnie dodać”.
+- **Co wygenerowało AI:** `.env.production` w repo (wyjątek w `.gitignore`), workflow buduje
+  z tego pliku i sprawdza, że adres nie jest pustym placeholderem; usunięte przekazywanie
+  zmiennej GitHuba (pusta wartość nadpisałaby plik w Vite); aktualizacja README i AGENTS.md.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** wybrałem plik w repo zamiast zmiennej
+  w ustawieniach GitHuba – mniej klikania, a adres i tak jest publiczny w bundlu.
+- **Weryfikacja:** parsowanie YAML, symulacja kroku kontrolnego (placeholder → błąd, adres →
+  OK), build z testowym adresem potwierdził, że Vite czyta `.env.production`.
+- **Wnioski:** przy `vite build` plik `.env.production` ma pierwszeństwo przed `.env.local`;
+  zmienne procesu (np. z CI) mają pierwszeństwo przed plikami.
+- **Commit:** `ci: build GitHub Pages with API proxy URL from committed .env.production`
+
 ## Zasady korzystania z AI w projekcie
 
 - Każda zmiana AI przechodzi przez lint, typecheck, testy i build przed commitem.

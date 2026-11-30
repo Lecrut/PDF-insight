@@ -39,13 +39,20 @@ jobs:
         with:
           bun-version: 1.3.4
       - run: bun install --frozen-lockfile
+      - name: Require VITE_API_URL in .env.production
+        # Without it the deployed app can't reach the API proxy – fail instead of deploying a broken build.
+        run: |
+          url=$(grep -E '^VITE_API_URL=' .env.production | cut -d= -f2-)
+          case "$url" in
+            "" | *"<"*)
+              echo "::error::Uzupełnij VITE_API_URL w pliku .env.production adresem Workera (bun run deploy w api-proxy/)."
+              exit 1
+              ;;
+          esac
+          echo "VITE_API_URL=$url"
       - name: Build app
+        # VITE_API_URL comes from .env.production (Vite loads it automatically for builds).
         run: bun run build
-        env:
-          # Repository → Settings → Secrets and variables → Actions → Variables (or Secrets)
-          VITE_API_URL: ${{ vars.VITE_API_URL || secrets.VITE_API_URL }}
-          # Optional; defaults to /<repo>/ derived from GITHUB_REPOSITORY
-          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

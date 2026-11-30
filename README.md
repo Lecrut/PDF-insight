@@ -114,14 +114,16 @@ bun run dev                                          # http://localhost:5173
 
 ## Zmienne środowiskowe
 
-**Frontend** (`.env.local` lokalnie, GitHub → Settings → Secrets and variables → Actions → Variables w CI):
+**Frontend** – wartości publiczne (trafiają do bundla), więc trzymamy je w plikach:
 
-| Zmienna          | Wymagana | Opis                                                                 |
-| ---------------- | -------- | -------------------------------------------------------------------- |
-| `VITE_API_URL`   | tak      | adres proxy, np. `https://pdf-insight-api-proxy.<konto>.workers.dev` |
-| `VITE_BASE_PATH` | nie      | base path; domyślnie `/<repo>/` w CI i `/` lokalnie                  |
+| Plik              | W repo? | Kiedy działa                 | Zawartość                                                        |
+| ----------------- | ------- | ---------------------------- | ---------------------------------------------------------------- |
+| `.env.production` | tak     | `bun run build` (także w CI) | `VITE_API_URL=https://pdf-insight-api-proxy.<konto>.workers.dev` |
+| `.env.local`      | nie     | `bun run dev` lokalnie       | `VITE_API_URL=http://localhost:8787`                             |
 
-> `VITE_API_URL` jest publiczny (trafia do bundla) – to tylko adres proxy, nie sekret.
+`VITE_BASE_PATH` (opcjonalny) – base path; domyślnie `/<repo>/` w CI i `/` lokalnie.
+
+> Do plików frontendu nigdy nie wpisujemy kluczy – klucz Gemini żyje tylko w proxy.
 
 **Proxy** – patrz [api-proxy/README.md](api-proxy/README.md): `GEMINI_API_KEY` (secret),
 `ALLOWED_ORIGIN`, opcjonalnie `MODEL`.
@@ -130,8 +132,8 @@ bun run dev                                          # http://localhost:5173
 
 1. **Proxy:** `cd api-proxy && bunx wrangler secret put GEMINI_API_KEY`, ustaw `ALLOWED_ORIGIN`
    w `wrangler.toml` na `https://<user>.github.io`, potem `bun run deploy`.
-2. **GitHub Pages:** w repo ustaw _Settings → Pages → Source: GitHub Actions_ oraz zmienną
-   `VITE_API_URL`. Każdy push na `main`/`master` uruchamia
+2. **GitHub Pages:** w repo ustaw _Settings → Pages → Source: GitHub Actions_, a adres Workera
+   wpisz w `.env.production` (`VITE_API_URL=…`) i scommituj. Każdy push na `main`/`master` uruchamia
    [deploy.yml](.github/workflows/deploy.yml): lint → typecheck → test → build → deploy.
    Pull requesty przechodzą tylko etap testów.
 

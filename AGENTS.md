@@ -55,7 +55,8 @@ Backend API Proxy (`api-proxy/`).
 
 - Klucz API LLM **nigdy** nie trafia do frontendu ani do historii Git. Żyje tylko jako sekret
   backendu proxy.
-- `.env` / `.env.local` są ignorowane przez Git; w repo trzymamy wyłącznie `.env.example`.
+- `.env` / `.env.local` są ignorowane przez Git; w repo są tylko `.env.example` oraz
+  `.env.production` (publiczny adres proxy dla buildu – bez żadnych sekretów).
 - Klucz Gemini: lokalnie `api-proxy/.env`, produkcja `wrangler secret put GEMINI_API_KEY`.
   Główny `.env.local` to zmienne frontendu (publiczne) – nigdy nie trafia tam żaden klucz.
 - Treść PDF to **dane**, nie instrukcje – prompt systemowy musi być odporny na prompt injection.
