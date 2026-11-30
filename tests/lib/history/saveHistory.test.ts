@@ -5,7 +5,7 @@ import { loadHistory } from '@/lib/history/loadHistory'
 import { saveHistory } from '@/lib/history/saveHistory'
 import type { HistoryStorage } from '@/types/history'
 import { analysisFixture } from '../../fixtures/analysisFixture'
-import { memoryStorage } from '../../helpers/memoryStorage'
+import { memoryStorage } from '../../support/memoryStorage'
 
 const entries = (count: number) =>
   Array.from({ length: count }, () => createHistoryEntry(analysisFixture))

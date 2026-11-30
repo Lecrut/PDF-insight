@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography'
 import { documentTypeLabel } from '@/lib/format/documentTypeLabel'
 import { formatDate } from '@/lib/format/formatDate'
 import { formatPages } from '@/lib/format/formatPages'
-import type { DocumentMetaProps } from './AnalysisSummaryCard.types'
+import type { DocumentMetaProps } from '@/types/components/analysisSummaryCard'
 
 export function DocumentMeta({ document }: DocumentMetaProps) {
   return (

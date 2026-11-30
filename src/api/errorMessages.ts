@@ -22,7 +22,7 @@ export const API_ERROR_MESSAGES: Record<ApiErrorCode, ApiErrorMessage> = {
     retryable: true,
   },
   SERVER_MISCONFIGURED: {
-    message: 'Serwer analizy jest błędnie skonfigurowany.',
+    message: 'Serwer analizy jest błędnie skonfigurowany (brak lub nieprawidłowy klucz API).',
     retryable: false,
   },
 }

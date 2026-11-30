@@ -1,6 +1,6 @@
 import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
-import type { KeywordsListProps } from './AnalysisSummaryCard.types'
+import type { KeywordsListProps } from '@/types/components/analysisSummaryCard'
 import { EmptyValue } from './EmptyValue'
 
 export function KeywordsList({ keywords }: KeywordsListProps) {

@@ -2,7 +2,7 @@ import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined'
-import type { EmptyStateProps } from './StatusStates.types'
+import type { EmptyStateProps } from '@/types/components/statusStates'
 
 export function EmptyState({
   title = 'Brak analizy',

@@ -1,5 +1,5 @@
 import Typography from '@mui/material/Typography'
-import type { KeyPointsListProps } from './AnalysisSummaryCard.types'
+import type { KeyPointsListProps } from '@/types/components/analysisSummaryCard'
 
 export function KeyPointsList({ points }: KeyPointsListProps) {
   return (

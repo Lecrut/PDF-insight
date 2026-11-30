@@ -3,10 +3,11 @@ import LinearProgress from '@mui/material/LinearProgress'
 import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import type { LoadingStateProps } from './StatusStates.types'
+import { progressPercent } from '@/helpers/progressPercent'
+import type { LoadingStateProps } from '@/types/components/statusStates'
 
 export function LoadingState({ title, description, progress }: LoadingStateProps) {
-  const percent = progress ? Math.round((progress.current / progress.total) * 100) : undefined
+  const percent = progress ? progressPercent(progress) : undefined
 
   return (
     <Paper variant="outlined" sx={{ p: { xs: 3, sm: 4 } }}>

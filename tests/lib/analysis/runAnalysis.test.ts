@@ -4,7 +4,7 @@ import { CHUNK_SIZE } from '@/constants/pdf'
 import { runAnalysis } from '@/lib/analysis/runAnalysis'
 import { UserFacingError } from '@/lib/errors/UserFacingError'
 import type { AnalyzeFn } from '@/types/api'
-import { cloneFixture } from '../../helpers/cloneFixture'
+import { cloneFixture } from '../../support/cloneFixture'
 
 const meta = { fileName: 'dok.pdf', pages: 3 }
 const paragraph = 'a'.repeat(CHUNK_SIZE - 10)

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildDigest } from '@/lib/analysis/buildDigest'
 import { analysisFixture } from '../../fixtures/analysisFixture'
-import { cloneFixture } from '../../helpers/cloneFixture'
+import { cloneFixture } from '../../support/cloneFixture'
 
 describe('buildDigest', () => {
   it('zawiera podsumowania i punkty wszystkich części', () => {

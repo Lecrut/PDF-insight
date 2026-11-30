@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
-import type { SectionProps } from './AnalysisSummaryCard.types'
+import type { SectionProps } from '@/types/components/analysisSummaryCard'
 
 /** Titled block used inside the analysis card. */
 export function Section({ title, children }: SectionProps) {

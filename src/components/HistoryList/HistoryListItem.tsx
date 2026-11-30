@@ -2,7 +2,7 @@ import ListItemButton from '@mui/material/ListItemButton'
 import ListItemText from '@mui/material/ListItemText'
 import { documentTypeLabel } from '@/lib/format/documentTypeLabel'
 import { formatDate } from '@/lib/format/formatDate'
-import type { HistoryListItemProps } from './HistoryList.types'
+import type { HistoryListItemProps } from '@/types/components/historyList'
 
 export function HistoryListItem({ entry, selected, onSelect }: HistoryListItemProps) {
   const { document } = entry.analysis

@@ -68,15 +68,16 @@ Klucze są po angielsku, wartości w języku dokumentu. Brak danych = `null` lub
 
 ```
 src/
-  types/          typy domenowe (analysis, api, flow, history, pdf, stores)
+  types/          wszystkie typy: domenowe + components/ (propsy) + vite-env.d.ts
   constants/      stałe i komunikaty UI
   api/            klient HTTP do proxy + mapowanie błędów na komunikaty PL
   stores/         Zustand: analysisStore (przepływ), historyStore (historia)
   containers/     łączą store'y z komponentami
-  components/     komponenty prezentacyjne (folder na komponent + <Nazwa>.types.ts)
+  components/     komponenty prezentacyjne (folder na komponent, tylko .tsx)
+  helpers/        czyste funkcje widoku (mapowanie danych dla UI)
   lib/            schema/, pdf/, analysis/, flow/, history/, format/, download/, errors/, text/, utils/
   theme/          motyw MUI (paleta WCAG, typografia)
-tests/            testy Vitest (odzwierciedlają src/ i api-proxy/src/) + fixtures/ + helpers/
+tests/            testy Vitest (odzwierciedlają src/ i api-proxy/src/) + fixtures/ + support/
 stories/          stories Storybooka
 api-proxy/        Cloudflare Worker (workspace bun) – patrz api-proxy/README.md
 .github/workflows CI/CD: lint → typecheck → test → build → deploy (GitHub Pages)
@@ -90,7 +91,7 @@ Wymagania: [Bun](https://bun.sh) ≥ 1.3, klucz Gemini API ([Google AI Studio](h
 bun install                                   # instaluje też zależności api-proxy (workspace)
 
 # 1) proxy
-cp api-proxy/.dev.vars.example api-proxy/.dev.vars   # wpisz GEMINI_API_KEY
+cp api-proxy/.env.example api-proxy/.env   # wpisz GEMINI_API_KEY (plik ignorowany przez Git)
 cd api-proxy && bun run dev                          # http://localhost:8787
 
 # 2) frontend (w drugim terminalu, w katalogu głównym)
@@ -136,7 +137,7 @@ bun run dev                                          # http://localhost:5173
 
 ## Bezpieczeństwo i prywatność
 
-- Klucz API jest wyłącznie sekretem Workera; `.env*` i `.dev.vars` są w `.gitignore`.
+- Klucz API jest wyłącznie sekretem Workera; `.env*` (poza `*.example`) są w `.gitignore`.
 - Użytkownik jest informowany, że treść pliku trafia do zewnętrznego API AI.
 - Proxy: CORS z listą dozwolonych domen, limit payloadu, rate limiting, prompt odporny na prompt
   injection (treść PDF w tagach `<document>` jako dane), walidacja Zod z jedną ponowną próbą.

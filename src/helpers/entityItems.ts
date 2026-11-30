@@ -1,7 +1,7 @@
 import { formatAmount } from '@/lib/format/formatAmount'
 import { formatDate } from '@/lib/format/formatDate'
 import type { AmountEntity, DateEntity } from '@/types/analysis'
-import type { EntityItem } from './AnalysisSummaryCard.types'
+import type { EntityItem } from '@/types/components/analysisSummaryCard'
 
 export const amountsToItems = (amounts: AmountEntity[]): EntityItem[] =>
   amounts.map((a, i) => ({

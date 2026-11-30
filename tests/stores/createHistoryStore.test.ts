@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { loadHistory } from '@/lib/history/loadHistory'
 import { createHistoryStore } from '@/stores/createHistoryStore'
 import { analysisFixture } from '../fixtures/analysisFixture'
-import { memoryStorage } from '../helpers/memoryStorage'
+import { memoryStorage } from '../support/memoryStorage'
 
 describe('createHistoryStore', () => {
   it('wczytuje istniejącą historię przy tworzeniu', () => {

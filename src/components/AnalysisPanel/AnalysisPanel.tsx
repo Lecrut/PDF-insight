@@ -1,7 +1,7 @@
 import { EmptyState } from '@/components/StatusStates/EmptyState'
 import { ErrorState } from '@/components/StatusStates/ErrorState'
 import { LoadingState } from '@/components/StatusStates/LoadingState'
-import type { AnalysisPanelProps } from './AnalysisPanel.types'
+import type { AnalysisPanelProps } from '@/types/components/analysisPanel'
 import { AnalysisResult } from './AnalysisResult'
 import { AnalyzingState } from './AnalyzingState'
 

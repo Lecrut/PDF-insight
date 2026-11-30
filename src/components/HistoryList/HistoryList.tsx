@@ -6,7 +6,7 @@ import List from '@mui/material/List'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined'
-import type { HistoryListProps } from './HistoryList.types'
+import type { HistoryListProps } from '@/types/components/historyList'
 import { HistoryListItem } from './HistoryListItem'
 
 export function HistoryList({ entries, selectedId = null, onSelect, onClear }: HistoryListProps) {

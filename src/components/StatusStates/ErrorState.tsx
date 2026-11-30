@@ -2,7 +2,7 @@ import Alert from '@mui/material/Alert'
 import AlertTitle from '@mui/material/AlertTitle'
 import Button from '@mui/material/Button'
 import RefreshIcon from '@mui/icons-material/Refresh'
-import type { ErrorStateProps } from './StatusStates.types'
+import type { ErrorStateProps } from '@/types/components/statusStates'
 
 export function ErrorState({
   message,

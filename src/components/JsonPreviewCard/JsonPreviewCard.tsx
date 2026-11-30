@@ -8,7 +8,7 @@ import DownloadIcon from '@mui/icons-material/Download'
 import { downloadJson } from '@/lib/download/downloadJson'
 import { toJsonFileName } from '@/lib/download/toJsonFileName'
 import { JsonCodeBlock } from './JsonCodeBlock'
-import type { JsonPreviewCardProps } from './JsonPreviewCard.types'
+import type { JsonPreviewCardProps } from '@/types/components/jsonPreviewCard'
 
 export function JsonPreviewCard({ analysis }: JsonPreviewCardProps) {
   const titleId = useId()

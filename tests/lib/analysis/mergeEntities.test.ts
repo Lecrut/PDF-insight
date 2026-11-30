@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { mergeEntities } from '@/lib/analysis/mergeEntities'
-import { cloneFixture } from '../../helpers/cloneFixture'
+import { cloneFixture } from '../../support/cloneFixture'
 
 describe('mergeEntities', () => {
   it('łączy encje i usuwa duplikaty (bez względu na wielkość liter)', () => {

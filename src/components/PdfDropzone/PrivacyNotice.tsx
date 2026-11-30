@@ -1,5 +1,5 @@
 import Alert from '@mui/material/Alert'
-import type { PrivacyNoticeProps } from './PdfDropzone.types'
+import type { PrivacyNoticeProps } from '@/types/components/pdfDropzone'
 
 /** Tells the user that file content is sent to an external AI API. */
 export function PrivacyNotice({ id }: PrivacyNoticeProps) {

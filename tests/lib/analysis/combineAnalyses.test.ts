@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { MAX_MERGED_KEYWORDS } from '@/constants/analysis'
 import { combineAnalyses } from '@/lib/analysis/combineAnalyses'
 import { analysisFixture } from '../../fixtures/analysisFixture'
-import { cloneFixture } from '../../helpers/cloneFixture'
+import { cloneFixture } from '../../support/cloneFixture'
 
 const withoutTitleAndDate = { ...analysisFixture.document, title: null, date: null }
 

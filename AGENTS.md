@@ -14,8 +14,9 @@ Backend API Proxy (`api-proxy/`).
 3. **Surgical Changes** – modyfikuj tylko to, czego dotyczy bieżące zadanie. Bez przy okazji
    refaktorów, zmian formatowania czy zmian nazw w niepowiązanych plikach.
 4. **Goal-Driven Execution** – każde zadanie kończy się weryfikacją
-   (`bun run lint`, `bun run typecheck`, `bun run test`, `bun run build`). Po zakończeniu
-   fali zatrzymaj się i poczekaj na potwierdzenie oraz commit.
+   (`bun run lint`, `bun run typecheck`, `bun run test`, `bun run build`) i wpisem w
+   `AI_LOG.md`. Po zakończeniu fali zatrzymaj się i poczekaj na potwierdzenie oraz commit
+   (commity robi człowiek – agent tylko proponuje treść).
 
 ## Standardy kodu
 
@@ -29,21 +30,23 @@ Backend API Proxy (`api-proxy/`).
 ## Struktura katalogów
 
 - `src/` – wyłącznie kod produkcyjny (import przez alias `@/`):
-  - `types/` – typy domenowe (`analysis`, `api`, `flow`, `history`, `pdf`, `stores`),
+  - `types/` – **wszystkie typy**: domenowe (`analysis`, `api`, `flow`, `history`, `pdf`,
+    `stores`), propsy komponentów (`types/components/<komponent>.ts`), `vite-env.d.ts`,
   - `constants/` – stałe i komunikaty UI (`messages.ts`),
-  - `components/<Nazwa>/` – komponenty prezentacyjne (bez store'ów): `<Nazwa>.tsx`,
-    podkomponenty oraz `<Nazwa>.types.ts` z typami propsów,
-  - `containers/` – łączą store'y z komponentami,
+  - `components/<Nazwa>/` – komponenty prezentacyjne (bez store'ów), **wyłącznie pliki `.tsx`**,
+  - `containers/` – łączą store'y z komponentami, **wyłącznie pliki `.tsx`**,
+  - `helpers/` – czyste funkcje widoku (mapowanie danych na to, co renderuje UI, np. etykiety, procenty),
   - `stores/` – Zustand: `create*Store.ts` (fabryka, testowalna bez Reacta) + instancja z hookiem,
-  - `lib/<obszar>/` – logika bez UI, **jedna funkcja/klasa = jeden plik**,
+  - `lib/<obszar>/` – logika domenowa bez UI, **jedna funkcja/klasa = jeden plik**,
   - `api/` – klient HTTP do proxy,
   - `theme/` – motyw MUI (paleta, typografia).
 - `tests/` – testy Vitest (struktura odzwierciedla `src/` i `api-proxy/src/`),
-  `tests/fixtures/` – dane testowe, `tests/helpers/` – pomocnicze funkcje testów.
+  `tests/fixtures/` – dane testowe, `tests/support/` – narzędzia testów.
 - `stories/` – stories Storybooka (`<Komponent>.stories.tsx`).
 - `api-proxy/src/` – Cloudflare Worker (workspace bun): `types/`, `constants.ts`, `http/`,
   `security/`, `request/`, `prompt/`, `analysis/`, `gemini/`, `handlers/`.
-- Typy nie są definiowane w plikach z logiką – zawsze w `types/` lub `*.types.ts`.
+- Nie mieszaj `.ts` z `.tsx` w jednym folderze: logika z komponentu → `helpers/` lub `lib/`,
+  typy → `types/`. Typy nigdy nie są definiowane w plikach z logiką ani w komponentach.
 - Nie umieszczaj testów ani stories w `src/`.
 - Moduły współdzielone z proxy (`lib/schema/`, `lib/text/countSentences.ts`,
   `constants/analysis.ts`, `types/analysis.ts`) używają **importów względnych** (proxy nie zna aliasu `@/`).
@@ -53,6 +56,8 @@ Backend API Proxy (`api-proxy/`).
 - Klucz API LLM **nigdy** nie trafia do frontendu ani do historii Git. Żyje tylko jako sekret
   backendu proxy.
 - `.env` / `.env.local` są ignorowane przez Git; w repo trzymamy wyłącznie `.env.example`.
+- Klucz Gemini: lokalnie `api-proxy/.env`, produkcja `wrangler secret put GEMINI_API_KEY`.
+  Główny `.env.local` to zmienne frontendu (publiczne) – nigdy nie trafia tam żaden klucz.
 - Treść PDF to **dane**, nie instrukcje – prompt systemowy musi być odporny na prompt injection.
 - Odpowiedzi LLM zawsze walidujemy schematem Zod (w proxy i we frontendzie).
 

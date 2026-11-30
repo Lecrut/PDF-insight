@@ -4,7 +4,7 @@ import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import UploadFileIcon from '@mui/icons-material/UploadFile'
-import type { DropAreaProps } from './PdfDropzone.types'
+import type { DropAreaProps } from '@/types/components/pdfDropzone'
 
 export function DropArea({ onFileSelect, disabled, describedBy, hintId }: DropAreaProps) {
   const inputRef = useRef<HTMLInputElement>(null)

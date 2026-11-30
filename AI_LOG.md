@@ -5,9 +5,10 @@ Uzupełniaj po każdej fali / istotnej sesji.
 
 ## Narzędzia
 
-| Narzędzie   | Model / wersja | Do czego użyte |
-| ----------- | -------------- | -------------- |
-| Claude Code |                |                |
+| Narzędzie             | Model / wersja                             | Do czego użyte                                                        |
+| --------------------- | ------------------------------------------ | --------------------------------------------------------------------- |
+| Claude Code (VS Code) | Claude Opus 5.5                            | Agent programistyczny: planowanie fal, kod, testy, konfiguracja, docs |
+| Google Gemini API     | `gemini-3.5-flash-lite` (domyślny w proxy) | Model AI w aplikacji: podsumowanie PDF i ekstrakcja danych do JSON    |
 
 ## Szablon wpisu
 
@@ -25,28 +26,137 @@ Uzupełniaj po każdej fali / istotnej sesji.
 
 ## Wpisy
 
-### [2026-11-30] Fale 0–3 – fundamenty, MUI + Storybook, schemat Zod, ekstrakcja PDF
+### [2026-11-30] Fala 0 – zasady agenta i fundamenty Vite
 
-- **Cel:**
-- **Prompt (skrót):** `prompt-poczatkowy.md` (plan 9 fal).
-- **Co wygenerowało AI:**
-- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:**
-- **Weryfikacja:**
-- **Wnioski:**
-- **Commit:**
+- **Cel:** przygotować pusty projekt React + Vite + TS pod GitHub Pages i pracę z agentem AI.
+- **Prompt (skrót):** `prompt-poczatkowy.md` – plan 9 fal; start od Fali 0 z planem zmian przed kodem.
+- **Co wygenerowało AI:** `AGENTS.md` (zasady Karpathy'ego + standardy z briefu), `base` w
+  `vite.config.ts` wyliczany z `VITE_BASE_PATH` / `GITHUB_REPOSITORY`, konfiguracja Vitest,
+  jawne `strict: true`, ESLint z `no-console` i `no-explicit-any` + `eslint-config-prettier`,
+  Prettier, `.env.example`, `.gitignore` z `.env` / `.env.*`.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** zrobiłem `git init`; zdecydowałem, że
+  commity robię sam – agent ma tylko proponować treść commita.
+- **Weryfikacja:** lint, typecheck, test, build; build z `GITHUB_REPOSITORY` daje ścieżki `/pdf-insight/assets/…`.
+- **Wnioski:** AI wykrył menedżer pakietów (bun) po `bun.lock` i dostosował polecenia.
+  Prettier przeformatował też `prompt-poczatkowy.md` – zmiana „przy okazji”, do przypilnowania.
+- **Commit:** `chore: setup agent rules, vite base for GitHub Pages, vitest, eslint and prettier`
+
+### [2026-11-30] Fala 1 – MUI + Storybook
+
+- **Cel:** motyw MUI z czytelnym kontrastem i Storybook z globalnym dekoratorem.
+- **Prompt (skrót):** „ok, lecimy dalej”.
+- **Co wygenerowało AI:** motyw z paletą WCAG AA (kontrast opisany w komentarzach), responsywna
+  typografia, widoczny focus dla klawiatury; `ThemeProvider` + `CssBaseline`; Storybook 10
+  (`@storybook/react-vite`) z dekoratorem; usunięcie demo z szablonu Vite.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** —
+- **Weryfikacja:** lint, typecheck, build aplikacji, `build-storybook`.
+- **Wnioski:** Storybook bez żadnej story nie buduje się – AI dodało story „Fundamenty/Motyw”.
+- **Commit:** `feat: configure MUI theme with WCAG contrast and Storybook with theme decorator`
+
+### [2026-11-30] Fala 2 – kontrakt danych (Zod + Vitest)
+
+- **Cel:** schemat Zod dokładnie według kontraktu JSON + testy.
+- **Prompt (skrót):** „ok, lecimy dalej”.
+- **Co wygenerowało AI:** schemat z walidacją ISO 639-1, ISO 4217, ISO 8601 (data lub data z
+  czasem, odrzuca np. 2024-02-30), 3–5 zdań w `summary` liczonych `Intl.Segmenter` (nie dzieli na
+  „np.”, „Sp. z o.o.”), 3–7 `keyPoints`; typy przez `z.infer`; fixture; 36 testów.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** —
+- **Weryfikacja:** lint (wyłapał nieużywane zmienne w teście – AI poprawiło), typecheck, testy, build.
+- **Wnioski:** decyzja AI: nieznane klucze z LLM są usuwane (nie odrzucane), żeby nie powodować
+  zbędnych ponowień; `title`/`date` muszą jawnie przyjść jako `null`.
+- **Commit:** `feat: add Zod analysis schema with unit tests`
+
+### [2026-11-30] Fala 3 – walidacja i ekstrakcja tekstu z PDF
+
+- **Cel:** walidacja pliku (PDF, maks. 10 MB) i ekstrakcja tekstu `pdf.js` działająca pod `base` GitHub Pages.
+- **Prompt (skrót):** „ok, lecimy dalej”.
+- **Co wygenerowało AI:** `validatePdfFile`, `extractPdfText` z workerem przez `?url`, polskie
+  błędy (hasło, uszkodzony plik, brak warstwy tekstowej), testy walidacji.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** —
+- **Weryfikacja:** testy + tymczasowy build z `base: '/pdf-insight/'` potwierdzający, że ścieżka
+  workera zawiera `base`.
+- **Wnioski:** ekstrakcja nie ma testów jednostkowych (wymaga przeglądarki) – do sprawdzenia ręcznie.
+- **Commit:** `feat: add PDF file validation and text extraction with pdf.js worker`
 
 ### [2026-11-30] Porządek w strukturze + Fale 4–8 – proxy, UI, integracja, historia, CI/CD
 
-- **Cel:**
-- **Prompt (skrót):** „dzielimy ładne foldery – na testy itd., potem wszystkie fale na raz”.
+- **Cel:** uporządkować katalogi i zrealizować pozostałe fale w jednym przebiegu.
+- **Prompt (skrót):** „robi się burdel w kodzie, dzielimy ładne foldery – na testy itd.; potem
+  wszystkie fale na raz”.
 - **Co wygenerowało AI:**
-- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:**
-- **Weryfikacja:**
-- **Wnioski:**
-- **Commit:**
+  - struktura: `tests/` i `stories/` poza `src/`, alias `@/`;
+  - Fala 4: Cloudflare Worker `api-proxy/` (workspace bun) – CORS z allowlistą, limit payloadu,
+    rate limiting, prompt odporny na prompt injection, walidacja Zod + 1 ponowienie;
+  - Fala 5: komponenty `PdfDropzone`, `AnalysisSummaryCard`, `JsonPreviewCard`, `StatusStates` + stories;
+  - Fala 6: klient API z walidacją Zod, przepływ `idle → extracting → analyzing → success/error`;
+  - Fala 7: historia w `localStorage`, dzielenie długich dokumentów i łączenie wyników;
+  - Fala 8: workflow GitHub Actions, audyt, README, ten plik.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** wymusiłem rozdzielenie testów i stories od
+  kodu produkcyjnego (czytelność struktury).
+- **Weryfikacja:** lint, typecheck, 98 testów, build, Storybook, `wrangler deploy --dry-run`;
+  audyt: brak `any`, `console`, `dangerouslySetInnerHTML` i kluczy w bundlu.
+- **Wnioski:** AI samo wybrało dostawcę LLM (Claude), bo brief go nie określał – takie decyzje
+  warto doprecyzować na starcie. Storybook na Windows z Node 23 kończy się błędem libuv mimo
+  udanego buildu (problem Node, nie projektu).
+- **Commit:** kilka commitów: `chore: reorganize…`, `feat: add Cloudflare Worker API proxy…`,
+  `feat: add UI components…`, `feat: integrate analysis flow…`, `ci: add GitHub Pages deploy workflow`,
+  `docs: add README, AI_LOG and update AGENTS.md`.
+
+### [2026-11-30] Zmiana dostawcy LLM: Anthropic → Google Gemini
+
+- **Cel:** używać Gemini (posiadany klucz, darmowy limit wystarczający na demo).
+- **Prompt (skrót):** „z czego korzystamy jako agenta AI? czy dać ci klucz do Gemini?” →
+  „tak, przechodzimy na Gemini”.
+- **Co wygenerowało AI:** adapter `@google/genai` (`generateContent` + `responseJsonSchema`),
+  konwerter schematu Zod → JSON Schema obsługiwany przez Gemini, mapowanie blokad bezpieczeństwa
+  na `422 LLM_REFUSED`; reszta (prompt, walidacja, CORS, frontend) bez zmian.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** nie przekazałem klucza do czatu – AI
+  wskazało, że klucz trafia tylko do sekretów proxy.
+- **Weryfikacja:** lint, typecheck, 101 testów, build, bundle Workera; aktualne ID modeli
+  sprawdzone w dokumentacji Google (nie z pamięci modelu).
+- **Wnioski:** odseparowanie adaptera LLM od reszty proxy sprawiło, że zmiana dostawcy dotknęła
+  praktycznie jednego pliku.
+- **Commit:** `feat: switch API proxy LLM provider from Anthropic to Google Gemini`
+
+### [2026-11-30] Zustand i podział kodu na małe moduły
+
+- **Cel:** globalny store (odpowiednik Pinii) i kod podzielony na małe pliki z wydzielonymi typami.
+- **Prompt (skrót):** „dodałem zustand, możesz go użyć; wszystkie typy muszą być wydzielone, kod
+  jak najlepiej podzielony na małe pliki i posegregowany”.
+- **Co wygenerowało AI:** store'y Zustand (fabryki testowalne bez Reacta + instancje z hookami),
+  `containers/` łączące store'y z komponentami, `types/`, `constants/`, `lib/<obszar>/` w zasadzie
+  „jedna funkcja = jeden plik”, proxy podzielone na `http/`, `security/`, `request/`, `prompt/`,
+  `analysis/`, `gemini/`, `handlers/`; testy odwzorowujące strukturę.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** sam dodałem zależność `zustand`; AI
+  wcześniej odradzało store przy tej skali aplikacji, ale decyzja należała do mnie.
+- **Weryfikacja:** lint, typecheck, 144 testy (w tym przepływ, retry i anulowanie analizy w store), build, Storybook, bundle Workera.
+- **Wnioski:** moduły współdzielone z proxy muszą używać importów względnych (Worker nie zna
+  aliasu `@/`); testy z katalogu głównego nie widzą zależności tylko proxy (izolowany linker bun).
+- **Commit:** `refactor: move state to Zustand stores and split code into small typed modules`
+
+### [2026-11-30] Klucz Gemini w env + rozdzielenie `.ts` od `.tsx`
+
+- **Cel:** jasne miejsce na klucz Gemini oraz foldery bez mieszania plików `.ts` i `.tsx`.
+- **Prompt (skrót):** „nie widzę w envie miejsca na klucz Gemini, mam wrażenie, że go nie
+  używamy; nie podoba mi się mieszanie `.ts` z `.tsx` w jednym folderze”.
+- **Co wygenerowało AI:**
+  - jeden plik `api-proxy/.env` (wczytywany przez `wrangler dev`) zamiast `.dev.vars`, gotowe
+    lokalne pliki `api-proxy/.env` i `.env.local` (ignorowane przez Git), opisy w `.env.example`;
+  - czytelny błąd przy złym kluczu (`SERVER_MISCONFIGURED` zamiast „usługa niedostępna”);
+  - typy propsów w `src/types/components/`, funkcje widoku w `src/helpers/`, komponenty tylko `.tsx`.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** wskazałem, że brak klucza w głównym `.env`
+  wyglądał jak błąd – w rzeczywistości był celowy (zmienne `VITE_*` są publiczne), ale nie było
+  to nigdzie widoczne.
+- **Weryfikacja:** `wrangler dev` z fikcyjnym kluczem – żądanie dotarło do Gemini i wróciło
+  `API_KEY_INVALID` (dowód, że klucz jest używany); lint, typecheck, 159 testów, build, Storybook.
+- **Wnioski:** „dlaczego” decyzji bezpieczeństwa trzeba zapisać w plikach konfiguracyjnych, nie
+  tylko w README. Agent próbował zatrzymać wszystkie procesy `workerd` – zostało to zablokowane
+  i zawężone do procesów, które sam uruchomił.
+- **Commit:** `refactor: separate props types and view helpers from components, use api-proxy/.env for Gemini key`
 
 ## Zasady korzystania z AI w projekcie
 
 - Każda zmiana AI przechodzi przez lint, typecheck, testy i build przed commitem.
 - Kod AI jest czytany i rozumiany przed commitem – brak „ślepego” akceptowania.
 - Żadne sekrety (klucze API, dane z `.env`) nie są przekazywane do AI ani commitowane.
+- Commity wykonuje człowiek; agent proponuje tylko ich treść (Conventional Commits).

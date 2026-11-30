@@ -1,7 +1,7 @@
 import Grid from '@mui/material/Grid'
-import type { EntitiesSectionProps } from './AnalysisSummaryCard.types'
+import type { EntitiesSectionProps } from '@/types/components/analysisSummaryCard'
 import { EntityList } from './EntityList'
-import { amountsToItems, datesToItems, namesToItems } from './entityItems'
+import { amountsToItems, datesToItems, namesToItems } from '@/helpers/entityItems'
 
 export function EntitiesSection({ entities }: EntitiesSectionProps) {
   return (

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { HISTORY_STORAGE_KEY } from '@/constants/history'
 import { clearHistory } from '@/lib/history/clearHistory'
-import { memoryStorage } from '../../helpers/memoryStorage'
+import { memoryStorage } from '../../support/memoryStorage'
 
 describe('clearHistory', () => {
   it('usuwa historię ze storage', () => {

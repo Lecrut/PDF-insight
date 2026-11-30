@@ -45,7 +45,7 @@ structured outputs) i zwraca JSON zwalidowany wspólnym schematem Zod
 ```bash
 # z katalogu głównego repo (workspace bun instaluje też zależności proxy)
 bun install
-cp api-proxy/.dev.vars.example api-proxy/.dev.vars   # uzupełnij GEMINI_API_KEY
+cp api-proxy/.env.example api-proxy/.env   # uzupełnij GEMINI_API_KEY
 cd api-proxy && bun run dev                          # http://localhost:8787
 ```
 

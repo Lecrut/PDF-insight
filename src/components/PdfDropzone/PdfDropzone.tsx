@@ -2,7 +2,7 @@ import { useId } from 'react'
 import Alert from '@mui/material/Alert'
 import Stack from '@mui/material/Stack'
 import { DropArea } from './DropArea'
-import type { PdfDropzoneProps } from './PdfDropzone.types'
+import type { PdfDropzoneProps } from '@/types/components/pdfDropzone'
 import { PrivacyNotice } from './PrivacyNotice'
 
 export function PdfDropzone({ onFileSelect, disabled = false, error = null }: PdfDropzoneProps) {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { analysisSchema } from '@/lib/schema/analysisSchema'
 import type { Analysis } from '@/types/analysis'
-import { cloneFixture as sample } from '../../helpers/cloneFixture'
+import { cloneFixture as sample } from '../../support/cloneFixture'
 
 function issuePaths(input: unknown): string[] {
   const result = analysisSchema.safeParse(input)

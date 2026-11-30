@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { HISTORY_STORAGE_KEY } from '@/constants/history'
 import { loadHistory } from '@/lib/history/loadHistory'
 import { analysisFixture } from '../../fixtures/analysisFixture'
-import { memoryStorage } from '../../helpers/memoryStorage'
+import { memoryStorage } from '../../support/memoryStorage'
 
 const valid = { id: '1', createdAt: '2024-01-01T00:00:00.000Z', analysis: analysisFixture }
 

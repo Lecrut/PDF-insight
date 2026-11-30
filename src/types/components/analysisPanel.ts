@@ -13,3 +13,10 @@ export type AnalyzingStateProps = {
 export type AnalysisResultProps = {
   analysis: Analysis
 }
+
+/** View data for the "AI analysis in progress" state. */
+export type AnalyzingStatus = {
+  description: string
+  /** Defined only for multi-step (chunked) analyses. */
+  progress?: AnalysisProgress
+}

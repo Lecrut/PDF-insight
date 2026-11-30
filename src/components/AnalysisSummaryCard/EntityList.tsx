@@ -3,7 +3,7 @@ import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
 import ListItemText from '@mui/material/ListItemText'
 import Typography from '@mui/material/Typography'
-import type { EntityListProps } from './AnalysisSummaryCard.types'
+import type { EntityListProps } from '@/types/components/analysisSummaryCard'
 import { EmptyValue } from './EmptyValue'
 
 export function EntityList({ title, items }: EntityListProps) {

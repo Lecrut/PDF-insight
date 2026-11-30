@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createHistoryEntry } from '@/lib/history/createHistoryEntry'
 import { findSelectedEntryId } from '@/lib/history/findSelectedEntryId'
-import { cloneFixture } from '../../helpers/cloneFixture'
+import { cloneFixture } from '../../support/cloneFixture'
 
 describe('findSelectedEntryId', () => {
   const first = createHistoryEntry(cloneFixture())
