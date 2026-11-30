@@ -6,7 +6,8 @@ export type FlowState =
   | { status: 'idle' }
   | { status: 'extracting'; fileName: string }
   | { status: 'analyzing'; fileName: string; progress: AnalysisProgress | null }
-  | { status: 'success'; analysis: Analysis }
+  /** durationMs: time from upload to result; null when shown from history. */
+  | { status: 'success'; analysis: Analysis; durationMs: number | null }
   | { status: 'error'; message: string; retryable: boolean }
 
 export type FlowStatus = FlowState['status']
@@ -15,7 +16,7 @@ export type FlowAction =
   | { type: 'start'; fileName: string }
   | { type: 'extracted' }
   | { type: 'progress'; progress: AnalysisProgress }
-  | { type: 'succeeded'; analysis: Analysis }
+  | { type: 'succeeded'; analysis: Analysis; durationMs: number | null }
   | { type: 'failed'; message: string; retryable: boolean }
   | { type: 'reset' }
 

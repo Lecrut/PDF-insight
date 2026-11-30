@@ -32,17 +32,26 @@ const summarySchema = nonEmptyString.refine(
 const entitiesSchema = z.object({
   organizations: z.array(nonEmptyString),
   people: z.array(nonEmptyString),
-  amounts: z.array(
-    z.object({ value: z.number().finite(), currency: currencyCode, context: nonEmptyString }),
-  ),
-  dates: z.array(z.object({ date: isoDate, context: nonEmptyString })),
 })
 
-/** The analysis contract – single source of truth for the frontend and the API proxy. */
+const amountSchema = z.object({
+  value: z.number().finite(),
+  currency: currencyCode,
+  context: nonEmptyString,
+})
+
+const dateEntrySchema = z.object({ date: isoDate, context: nonEmptyString })
+
+/**
+ * The analysis contract (brief, section 04) – single source of truth for the
+ * frontend and the API proxy. `amounts` and `dates` are top-level fields.
+ */
 export const analysisSchema = z.object({
   document: documentSchema,
   summary: summarySchema,
   keyPoints: z.array(nonEmptyString).min(KEY_POINTS_MIN).max(KEY_POINTS_MAX),
   entities: entitiesSchema,
+  amounts: z.array(amountSchema),
+  dates: z.array(dateEntrySchema),
   keywords: z.array(nonEmptyString),
 })

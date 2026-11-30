@@ -6,7 +6,13 @@ import type { FlowAction } from '@/types/flow'
 import type { AnalysisStore, AnalysisStoreDeps } from '@/types/stores'
 
 /** Analysis flow store: validate PDF -> extract text -> AI analysis -> result / error. */
-export function createAnalysisStore({ validate, extract, analyze, onSuccess }: AnalysisStoreDeps) {
+export function createAnalysisStore({
+  validate,
+  extract,
+  analyze,
+  onSuccess,
+  now = () => performance.now(),
+}: AnalysisStoreDeps) {
   // Non-reactive runtime state (not part of the rendered state).
   let lastFile: File | null = null
   let controller: AbortController | null = null
@@ -32,6 +38,7 @@ export function createAnalysisStore({ validate, extract, analyze, onSuccess }: A
         }
 
         dispatch({ type: 'start', fileName: file.name })
+        const startedAt = now() // measures what the user waits for: extraction + AI analysis
         try {
           const { text, pages } = await extract(file)
           if (signal.aborted) return
@@ -46,7 +53,7 @@ export function createAnalysisStore({ validate, extract, analyze, onSuccess }: A
             signal,
           )
           if (signal.aborted) return
-          dispatch({ type: 'succeeded', analysis })
+          dispatch({ type: 'succeeded', analysis, durationMs: now() - startedAt })
           onSuccess?.(analysis)
         } catch (error) {
           if (!signal.aborted) dispatch(toFailedAction(error))
@@ -59,7 +66,7 @@ export function createAnalysisStore({ validate, extract, analyze, onSuccess }: A
 
       show: (analysis) => {
         controller?.abort()
-        dispatch({ type: 'succeeded', analysis })
+        dispatch({ type: 'succeeded', analysis, durationMs: null })
       },
     }
   })

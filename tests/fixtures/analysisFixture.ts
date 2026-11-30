@@ -21,14 +21,14 @@ export const analysisFixture: Analysis = {
   entities: {
     organizations: ['TechSerwis Sp. z o.o.', 'Miejski Zakład Usług S.A.'],
     people: ['Anna Nowak', 'Piotr Wiśniewski'],
-    amounts: [
-      { value: 125000, currency: 'PLN', context: 'Łączna wartość umowy brutto' },
-      { value: 625, currency: 'PLN', context: 'Kara umowna za dzień opóźnienia' },
-    ],
-    dates: [
-      { date: '2024-03-15', context: 'Data zawarcia umowy' },
-      { date: '2024-04-14', context: 'Termin realizacji dostawy' },
-    ],
   },
+  amounts: [
+    { value: 125000, currency: 'PLN', context: 'Łączna wartość umowy brutto' },
+    { value: 625, currency: 'PLN', context: 'Kara umowna za dzień opóźnienia' },
+  ],
+  dates: [
+    { date: '2024-03-15', context: 'Data zawarcia umowy' },
+    { date: '2024-04-14', context: 'Termin realizacji dostawy' },
+  ],
   keywords: ['umowa dostawy', 'laptopy', 'gwarancja', 'kara umowna'],
 }

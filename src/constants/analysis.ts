@@ -10,5 +10,8 @@ export const KEY_POINTS_MAX = 7
 /** Upper bound on chunks for one document (each chunk = one API call, plus one digest call). */
 export const MAX_CHUNKS = 8
 
+/** Brief "definition of done": result visible in under 30 seconds. */
+export const ANALYSIS_TIME_TARGET_MS = 30_000
+
 /** Max keywords kept after merging partial analyses. */
 export const MAX_MERGED_KEYWORDS = 15

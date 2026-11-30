@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { JsonPreviewCard } from '@/components/JsonPreviewCard/JsonPreviewCard'
+import { JsonPreview } from '@/components/JsonPreview/JsonPreview'
 import { analysisFixture } from '../tests/fixtures/analysisFixture'
 
 const meta = {
-  title: 'Komponenty/JsonPreviewCard',
-  component: JsonPreviewCard,
+  title: 'Komponenty/JsonPreview',
+  component: JsonPreview,
   args: { analysis: analysisFixture },
-} satisfies Meta<typeof JsonPreviewCard>
+} satisfies Meta<typeof JsonPreview>
 
 export default meta
 

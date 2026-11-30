@@ -17,6 +17,6 @@ export function AnalysisPanel({ state, onRetry }: AnalysisPanelProps) {
     case 'error':
       return <ErrorState message={state.message} onRetry={state.retryable ? onRetry : undefined} />
     case 'success':
-      return <AnalysisResult analysis={state.analysis} />
+      return <AnalysisResult analysis={state.analysis} durationMs={state.durationMs} />
   }
 }

@@ -1,6 +1,6 @@
 import type { Analysis } from '@/types/analysis'
 
-export type JsonPreviewCardProps = {
+export type JsonPreviewProps = {
   analysis: Analysis
 }
 

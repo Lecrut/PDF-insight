@@ -10,6 +10,39 @@ Uzupełniaj po każdej fali / istotnej sesji.
 | Claude Code (VS Code) | Claude Opus 5.5                            | Agent programistyczny: planowanie fal, kod, testy, konfiguracja, docs |
 | Google Gemini API     | `gemini-3.5-flash-lite` (domyślny w proxy) | Model AI w aplikacji: podsumowanie PDF i ekstrakcja danych do JSON    |
 
+## Kluczowe prompty
+
+1. **Prompt startowy z planem 9 fal** ([docs/prompt-poczatkowy.md](docs/prompt-poczatkowy.md)) –
+   rola, zasady pracy (Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven
+   Execution), standardy kodu i podział projektu na fale z weryfikacją po każdej. Dał agentowi
+   strukturę pracy, ale zawierał błąd w schemacie (patrz niżej).
+2. **„Robi się burdel w kodzie, dzielimy ładne foldery – na testy itd., potem wszystkie fale na
+   raz”** – wymusił oddzielenie `tests/` i `stories/` od `src/` i przejście z trybu „fala po fali”
+   do realizacji całości z weryfikacją na końcu.
+3. **„Dodałem zustand; wszystkie typy muszą być wydzielone, kod podzielony na małe pliki”** oraz
+   **„nie podoba mi się mieszanie `.ts` z `.tsx` w jednym folderze”** – ukształtowały obecną
+   architekturę: store'y Zustand, `containers/`, `types/`, `helpers/`, zasada „jedna funkcja =
+   jeden plik”.
+4. **„Przeanalizuj, czy pomysł ma sens, czy zadanie już jest zrobione”** (z załączonym briefem) –
+   audyt zgodności z briefem wykrył niezgodny schemat JSON i braki w AI_LOG.
+5. **„Sprawdź, czy ten JSON zgadza się ze stanem faktycznym”** (z testowym PDF zawierającym
+   wstrzykniętą instrukcję) – weryfikacja jakości wyników AI: brak halucynacji, odporność na
+   prompt injection, wykryta luka – strony-skany bez warstwy tekstowej.
+
+## Gdzie AI się pomyliło i jak to poprawiłem
+
+| Błąd AI                                                                                                                                | Skutek                                                               | Jak wykryte / poprawione                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Schemat JSON przepisany z mojego promptu, a nie z briefu: `amounts` i `dates` zagnieżdżone w `entities` zamiast na najwyższym poziomie | Pobrany JSON niezgodny z sekcją 04 briefu (ryzyko dla F-04 MUST)     | Audyt względem briefu; przeniesione pola + test `briefContract.test.ts`, który pilnuje struktury        |
+| Samodzielny wybór dostawcy LLM (Anthropic), mimo że brief i prompt go nie określały                                                    | Klucz, którego nie miałem; trzeba było przepisać adapter             | Zapytałem „z czego korzystamy?” → przejście na Gemini (darmowy limit)                                   |
+| Zgadnięty adres Workera (`*.lecrut.workers.dev`) – subdomena konta Cloudflare nie była nawet zarejestrowana                            | Demo zwracało `ERR_NAME_NOT_RESOLVED`                                | Diagnoza `wrangler`, rejestracja subdomeny przy `deploy`; zasada: adres brać z wyniku `wrangler deploy` |
+| Miejsce na klucz Gemini niewidoczne (główny `.env` bez klucza, dwa mylące pliki przykładowe w proxy)                                   | Wrażenie, że Gemini „nie jest używany”                               | Jeden plik `api-proxy/.env`, opisy w `.env.example`, test `wrangler dev` udowadniający wywołanie Gemini |
+| `VITE_API_URL` tylko jako zmienna GitHuba – build przechodził bez niej i wdrażał niedziałającą stronę                                  | Błąd „Brak konfiguracji adresu API” na demo                          | Adres w commitowanym `.env.production` (to nie sekret) + krok w CI przerywający build bez adresu        |
+| Pliki `.ts` i `.tsx` wymieszane w folderach komponentów, typy w plikach z logiką                                                       | Nieczytelna struktura                                                | Typy → `src/types/`, logika widoku → `src/helpers/`, komponenty tylko `.tsx`                            |
+| Błędne oczekiwanie w teście (`1 500,00 zł`) – polski format nie grupuje liczb 4-cyfrowych                                              | Czerwony test                                                        | Test poprawiony na kwotę 5-cyfrową; kod był poprawny                                                    |
+| Próba zatrzymania wszystkich procesów `workerd` w systemie                                                                             | Ryzyko ubicia nie swoich procesów (zablokowane przez zabezpieczenia) | Zawężone do konkretnych PID-ów uruchomionych przez agenta                                               |
+| Zrzuty 360 px z headless Chrome pokazywały „ucięty” interfejs                                                                          | Fałszywy alarm o braku responsywności                                | Okno headless ma min. ~500 px – pomiar przeniesiony do ramki `iframe` o dokładnie 360 px                |
+
 ## Szablon wpisu
 
 ```md
@@ -197,6 +230,47 @@ Uzupełniaj po każdej fali / istotnej sesji.
 - **Wnioski:** `public/` to zasoby publikowane razem ze stroną – dokumentacja repo (zrzuty,
   prompty) należy do `docs/`.
 - **Commit:** `docs: add screenshot, move initial prompt to docs, remove unused template icon`
+
+### [2026-11-30] Zgodność z briefem: schemat JSON, czas analizy, test 360 px
+
+- **Cel:** domknąć różnice względem briefu wykryte w audycie.
+- **Prompt (skrót):** „1 rób; w AI_LOG dopisz, gdzie poległeś; czas warto mierzyć i pokazywać na
+  widoku; responsywność przetestuj sam w Storybooku”.
+- **Co wygenerowało AI:**
+  - `amounts` i `dates` na najwyższym poziomie JSON (schemat, scalanie długich dokumentów,
+    prompt proxy, komponent, fixture, README) + test zgodności z przykładem z briefu;
+  - pomiar czasu od wgrania do wyniku (zegar wstrzykiwany do store'a), znacznik „Czas analizy”
+    – zielony do 30 s (cel z briefu), pomarańczowy powyżej; story `AnalysisPanel` ze wszystkimi stanami;
+  - test 360 px: zbudowany Storybook, headless Chrome, pomiar poziomego przelewania 14 stories
+    w ramce o szerokości dokładnie 360 px + zrzuty do oceny wizualnej;
+  - sekcje „Kluczowe prompty” i „Gdzie AI się pomyliło” w tym pliku.
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** odrzuciłem OCR (COULD) i ostrzeżenie o
+  pustych stronach – lepiej mniej, ale dopracowane i do wyjaśnienia.
+- **Weryfikacja:** lint, typecheck, 172 testy, build, Storybook; 14/14 stories bez poziomego
+  przelewania przy 360 px (JSON przewija się w swojej ramce zgodnie z założeniem).
+- **Wnioski:** prompt startowy też trzeba weryfikować względem źródła (briefu) – AI wiernie
+  powieliło błąd z promptu. Zmiana schematu wymaga wdrożenia frontendu i Workera razem.
+- **Commit:** `fix: align JSON schema with brief (top-level amounts and dates)`,
+  `feat: show analysis duration in result view`
+
+### [2026-11-30] Wynik w zakładkach z nawigacją klawiaturą
+
+- **Cel:** krótszy, czytelniejszy widok wyniku i wygodna obsługa klawiaturą.
+- **Prompt (skrót):** „widok jest słaby; zrobiłbym zakładki pod nazwą i strzałkami przełączał
+  między podsumowaniem, osobami, kwotami itd. – czy to nie o to chodziło?”
+- **Co wygenerowało AI:** wyjaśnienie, że wymóg „obsługa klawiaturą” w briefie dotyczy dostępności
+  (Tab/Enter/widoczny fokus – był już spełniony), a zakładki to poprawa UX; implementacja na MUI
+  `Tabs` (`selectionFollowsFocus`, ARIA tab/tabpanel, przewijany pasek na wąskich ekranach),
+  zakładki z licznikami (helper `resultTabs`), JSON jako zakładka (`JsonPreviewCard` →
+  `JsonPreview`), powrót do „Podsumowania” przy nowym wyniku (`key` z `objectId`).
+- **Co poprawiłem ręcznie / odrzuciłem i dlaczego:** pomysł zakładek i nawigacji strzałkami był mój.
+- **Weryfikacja:** lint, typecheck, 176 testów, Storybook; w headless Chrome: →/←/Home/End
+  przełączają zakładki, panel zawsze powiązany z wybraną zakładką; brak poziomego przewijania
+  strony przy 360 px (zakładki przewijają się w pasku); poprawiona pusta przerwa po nieaktywnej
+  strzałce przewijania.
+- **Wnioski:** gotowy komponent z wbudowaną obsługą klawiatury jest łatwiejszy do obrony niż
+  własna obsługa klawiszy.
+- **Commit:** `feat: show analysis result in keyboard-navigable tabs`
 
 ## Zasady korzystania z AI w projekcie
 

@@ -12,6 +12,18 @@ export type AnalyzingStateProps = {
 
 export type AnalysisResultProps = {
   analysis: Analysis
+  /** Time from upload to result; null when the result comes from history. */
+  durationMs: number | null
+}
+
+export type AnalysisDurationProps = {
+  durationMs: number
+}
+
+/** View data for the analysis time badge. */
+export type DurationStatus = {
+  label: string
+  withinTarget: boolean
 }
 
 /** View data for the "AI analysis in progress" state. */

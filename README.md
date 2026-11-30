@@ -8,6 +8,7 @@ daty, firmy, osoby, słowa kluczowe).
 - **Storybook:** `bun run storybook`
 
 ![Zrzut ekranu PDF Insight](docs/screenshot.png)
+![Zrzut ekranu PDF Insight – wynik analizy](docs/screenshot-result.png)
 
 ## Funkcje
 
@@ -15,11 +16,15 @@ daty, firmy, osoby, słowa kluczowe).
 - Ekstrakcja tekstu w przeglądarce (`pdf.js`, worker ładowany leniwie).
 - Analiza AI przez własny **API Proxy** (Cloudflare Worker → Google Gemini); klucz API nigdy nie trafia
   do przeglądarki.
-- Czytelny widok wyniku + podgląd JSON i pobranie pliku `.json`.
+- Wynik w zakładkach: Podsumowanie, Kwoty, Daty, Organizacje i osoby, Słowa kluczowe, JSON
+  (z liczbą elementów) – nawigacja klawiaturą: Tab do paska zakładek, ←/→ przełączanie,
+  Home/End pierwsza/ostatnia; podgląd JSON i pobranie pliku `.json`.
+- Czas analizy (od wgrania do wyniku) widoczny przy wyniku – zielony w celu z briefu (< 30 s).
 - Stany: ładowanie (z postępem dla długich dokumentów), pusty, błąd z „Spróbuj ponownie”.
 - Historia ostatnich 10 analiz w `localStorage` (podgląd i czyszczenie).
 - Długie dokumenty dzielone na fragmenty i łączone w jedną analizę.
-- Responsywność od 360 px, obsługa klawiaturą, kontrast WCAG AA, UI po polsku.
+- Responsywność od 360 px (sprawdzona na stories Storybooka w ramce 360 px – brak poziomego
+  przewijania), obsługa klawiaturą, kontrast WCAG AA, UI po polsku.
 
 ## Architektura
 
@@ -52,15 +57,14 @@ przed wyświetleniem i przy odczycie historii.
               title: string | null, date: string | null /* ISO 8601 */ },
   summary: string,                 // 3–5 zdań
   keyPoints: string[],             // 3–7 pozycji
-  entities: {
-    organizations: string[], people: string[],
-    amounts: { value: number, currency: string /* ISO 4217 */, context: string }[],
-    dates: { date: string /* ISO 8601 */, context: string }[],
-  },
+  entities: { organizations: string[], people: string[] },
+  amounts: { value: number, currency: string /* ISO 4217 */, context: string }[],
+  dates: { date: string /* ISO 8601 */, context: string }[],
   keywords: string[],
 }
 ```
 
+Struktura odpowiada dokładnie sekcji 04 briefu (sprawdza to test `tests/lib/schema/briefContract.test.ts`).
 Klucze są po angielsku, wartości w języku dokumentu. Brak danych = `null` lub `[]`.
 
 ### Struktura repozytorium

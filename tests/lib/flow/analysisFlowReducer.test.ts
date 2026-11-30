@@ -15,8 +15,12 @@ describe('analysisFlowReducer', () => {
     state = analysisFlowReducer(state, { type: 'progress', progress: { current: 1, total: 3 } })
     expect(state).toMatchObject({ progress: { current: 1, total: 3 } })
 
-    state = analysisFlowReducer(state, { type: 'succeeded', analysis: analysisFixture })
-    expect(state).toEqual({ status: 'success', analysis: analysisFixture })
+    state = analysisFlowReducer(state, {
+      type: 'succeeded',
+      analysis: analysisFixture,
+      durationMs: 4200,
+    })
+    expect(state).toEqual({ status: 'success', analysis: analysisFixture, durationMs: 4200 })
   })
 
   it('ignoruje postęp i "extracted" poza właściwym stanem', () => {

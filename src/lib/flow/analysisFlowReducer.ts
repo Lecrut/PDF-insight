@@ -14,7 +14,7 @@ export function analysisFlowReducer(state: FlowState, action: FlowAction): FlowS
     case 'progress':
       return state.status === 'analyzing' ? { ...state, progress: action.progress } : state
     case 'succeeded':
-      return { status: 'success', analysis: action.analysis }
+      return { status: 'success', analysis: action.analysis, durationMs: action.durationMs }
     case 'failed':
       return { status: 'error', message: action.message, retryable: action.retryable }
     case 'reset':

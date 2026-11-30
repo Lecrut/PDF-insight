@@ -10,7 +10,7 @@ describe('isBusy', () => {
 
   it('false w pozostałych stanach', () => {
     expect(isBusy({ status: 'idle' })).toBe(false)
-    expect(isBusy({ status: 'success', analysis: analysisFixture })).toBe(false)
+    expect(isBusy({ status: 'success', analysis: analysisFixture, durationMs: null })).toBe(false)
     expect(isBusy({ status: 'error', message: 'x', retryable: true })).toBe(false)
   })
 })

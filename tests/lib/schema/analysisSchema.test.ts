@@ -21,7 +21,7 @@ describe('analysisSchema – poprawne dane', () => {
 
   it('akceptuje kwoty ujemne i ułamkowe', () => {
     const data = sample()
-    data.entities.amounts = [{ value: -12.5, currency: 'EUR', context: 'Korekta' }]
+    data.amounts = [{ value: -12.5, currency: 'EUR', context: 'Korekta' }]
     expect(analysisSchema.safeParse(data).success).toBe(true)
   })
 
@@ -41,7 +41,9 @@ describe('analysisSchema – brakujące dane (null / [])', () => {
 
   it('akceptuje puste tablice encji i słów kluczowych', () => {
     const data = sample()
-    data.entities = { organizations: [], people: [], amounts: [], dates: [] }
+    data.entities = { organizations: [], people: [] }
+    data.amounts = []
+    data.dates = []
     data.keywords = []
     expect(analysisSchema.safeParse(data).success).toBe(true)
   })
@@ -78,14 +80,14 @@ describe('analysisSchema – błędne formaty dat i walut', () => {
 
   it('odrzuca błędną datę encji', () => {
     const data = sample()
-    data.entities.dates[0].date = '15 marca 2024'
-    expect(issuePaths(data)).toContain('entities.dates.0.date')
+    data.dates[0].date = '15 marca 2024'
+    expect(issuePaths(data)).toContain('dates.0.date')
   })
 
   it.each(['zł', 'pln', 'EURO', 'US'])('odrzuca walutę "%s"', (currency) => {
     const data = sample()
-    data.entities.amounts[0].currency = currency
-    expect(issuePaths(data)).toContain('entities.amounts.0.currency')
+    data.amounts[0].currency = currency
+    expect(issuePaths(data)).toContain('amounts.0.currency')
   })
 
   it.each(['PL', 'pol', 'Polski', 'PL-pl'])('odrzuca kod języka "%s"', (language) => {
@@ -116,10 +118,8 @@ describe('analysisSchema – niepoprawne typy i ograniczenia', () => {
 
   it('odrzuca kwotę jako string', () => {
     const data = sample()
-    const amounts = [{ ...data.entities.amounts[0], value: '125 000' }]
-    expect(issuePaths({ ...data, entities: { ...data.entities, amounts } })).toContain(
-      'entities.amounts.0.value',
-    )
+    const amounts = [{ ...data.amounts[0], value: '125 000' }]
+    expect(issuePaths({ ...data, amounts })).toContain('amounts.0.value')
   })
 
   it('odrzuca keywords jako string zamiast tablicy', () => {

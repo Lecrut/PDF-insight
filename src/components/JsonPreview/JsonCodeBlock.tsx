@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box'
 import { CODE_BLOCK_COLORS, FOCUS_RING_COLOR } from '@/theme/palette'
-import type { JsonCodeBlockProps } from '@/types/components/jsonPreviewCard'
+import type { JsonCodeBlockProps } from '@/types/components/jsonPreview'
 
 /** Pretty-printed JSON rendered as text (no dangerouslySetInnerHTML), keyboard-scrollable. */
 export function JsonCodeBlock({ data, label }: JsonCodeBlockProps) {

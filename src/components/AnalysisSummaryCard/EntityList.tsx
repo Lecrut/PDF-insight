@@ -1,4 +1,4 @@
-import Grid from '@mui/material/Grid'
+import Box from '@mui/material/Box'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
 import ListItemText from '@mui/material/ListItemText'
@@ -8,10 +8,12 @@ import { EmptyValue } from './EmptyValue'
 
 export function EntityList({ title, items }: EntityListProps) {
   return (
-    <Grid size={{ xs: 12, sm: 6 }}>
-      <Typography variant="subtitle1" component="h4" sx={{ fontWeight: 600 }}>
-        {title}
-      </Typography>
+    <Box>
+      {title && (
+        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>
+          {title}
+        </Typography>
+      )}
       {items.length === 0 ? (
         <EmptyValue />
       ) : (
@@ -27,6 +29,6 @@ export function EntityList({ title, items }: EntityListProps) {
           ))}
         </List>
       )}
-    </Grid>
+    </Box>
   )
 }

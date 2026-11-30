@@ -18,7 +18,9 @@ export const BrakujaceDane: Story = {
     analysis: {
       ...analysisFixture,
       document: { ...analysisFixture.document, title: null, date: null, type: 'inne' },
-      entities: { organizations: [], people: [], amounts: [], dates: [] },
+      entities: { organizations: [], people: [] },
+      amounts: [],
+      dates: [],
       keywords: [],
     },
   },
@@ -38,12 +40,9 @@ export const DokumentAngielski: Story = {
       summary:
         'The invoice covers consulting services delivered in April. The total amount due is 4,200 EUR. Payment is due within 14 days.',
       keyPoints: ['Consulting services in April', 'Total due: 4,200 EUR', 'Payment within 14 days'],
-      entities: {
-        organizations: ['Acme Consulting Ltd.'],
-        people: [],
-        amounts: [{ value: 4200, currency: 'EUR', context: 'Total amount due' }],
-        dates: [{ date: '2024-05-14', context: 'Payment due date' }],
-      },
+      entities: { organizations: ['Acme Consulting Ltd.'], people: [] },
+      amounts: [{ value: 4200, currency: 'EUR', context: 'Total amount due' }],
+      dates: [{ date: '2024-05-14', context: 'Payment due date' }],
       keywords: ['invoice', 'consulting'],
     },
   },

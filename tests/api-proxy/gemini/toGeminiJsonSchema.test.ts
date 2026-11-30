@@ -25,7 +25,15 @@ describe('toGeminiJsonSchema', () => {
   })
 
   it('zachowuje strukturę kontraktu (wymagane pola, enum typu dokumentu)', () => {
-    expect(schema.required).toEqual(['document', 'summary', 'keyPoints', 'entities', 'keywords'])
+    expect(schema.required).toEqual([
+      'document',
+      'summary',
+      'keyPoints',
+      'entities',
+      'amounts',
+      'dates',
+      'keywords',
+    ])
     expect(schema).toMatchObject({
       properties: {
         document: {

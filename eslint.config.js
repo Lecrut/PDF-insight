@@ -21,6 +21,7 @@ export default defineConfig([
       globals: globals.browser,
     },
     rules: {
+      'max-len': ['error', { code: 300 }],
       'no-console': 'error',
       '@typescript-eslint/no-explicit-any': 'error',
     },

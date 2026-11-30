@@ -9,6 +9,8 @@ export type AnalysisStoreDeps = {
   extract: (file: File) => Promise<PdfTextResult>
   analyze: AnalyzeFn
   onSuccess?: (analysis: Analysis) => void
+  /** Clock in milliseconds (injectable for tests). Defaults to performance.now. */
+  now?: () => number
 }
 
 export type AnalysisStore = {

@@ -9,13 +9,23 @@ describe('findSelectedEntryId', () => {
   const entries = [first, second]
 
   it('zwraca id wpisu, którego analiza jest wyświetlana', () => {
-    expect(findSelectedEntryId(entries, { status: 'success', analysis: second.analysis })).toBe(
-      second.id,
-    )
+    expect(
+      findSelectedEntryId(entries, {
+        status: 'success',
+        analysis: second.analysis,
+        durationMs: null,
+      }),
+    ).toBe(second.id)
   })
 
   it('zwraca null dla innej analizy lub stanu innego niż success', () => {
-    expect(findSelectedEntryId(entries, { status: 'success', analysis: cloneFixture() })).toBeNull()
+    expect(
+      findSelectedEntryId(entries, {
+        status: 'success',
+        analysis: cloneFixture(),
+        durationMs: null,
+      }),
+    ).toBeNull()
     expect(findSelectedEntryId(entries, { status: 'idle' })).toBeNull()
   })
 })

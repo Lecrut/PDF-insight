@@ -23,6 +23,6 @@ Field rules:
 - summary: 3 to 5 complete sentences.
 - keyPoints: 3 to 7 short, concrete points.
 - entities.organizations / entities.people: names exactly as written in the document, without duplicates.
-- entities.amounts: numeric value (use a dot as decimal separator, no thousands separators), currency as an ISO 4217 code (e.g. "zł" -> "PLN", "€" -> "EUR"), and a short context. Skip amounts whose currency is not stated.
-- entities.dates: ISO 8601 dates (YYYY-MM-DD) with a short context.
+- amounts (top-level field): numeric value (use a dot as decimal separator, no thousands separators), currency as an ISO 4217 code (e.g. "zł" -> "PLN", "€" -> "EUR"), and a short context. Skip amounts whose currency is not stated.
+- dates (top-level field): ISO 8601 dates (YYYY-MM-DD) with a short context.
 - keywords: 3 to 10 keywords or short phrases describing the document.`
